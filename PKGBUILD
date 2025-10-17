@@ -1,6 +1,6 @@
 pkgname=qt6-qtsvg
-pkgver=6.9.2
-pkgrel=1
+pkgver=6.10.0
+pkgrel=2
 pkgdesc="Classes for displaying the contents of SVG files"
 arch=('x86_64')
 url="https://www.qt.io"
@@ -18,13 +18,14 @@ depends=(
 )
 makedepends=(
     'cmake'
+    'git'
     'ninja'
 )
-source=(https://download.qt.io/archive/qt/${pkgver%.*}/${pkgver}/submodules/${pkgname#*-}-everywhere-src-${pkgver}.tar.xz)
-sha256sums=(d984cab8f26334aa1c15e5b8f0cd9f1b7c0c1289fe0b68c1c84ab469b75605a5)
+source=(git+https://code.qt.io/qt/${pkgname#*-}#tag=v${pkgver})
+sha256sums=(05eb07b900fe8d245c3e7bd447edd2fd5926b886a2cafce17ab5bdd02c414398)
 
 build() {
-    cd ${pkgname#*-}-everywhere-src-${pkgver}
+    cd ${pkgname#*-}
 
     local cmake_args=(
         -B flarebird-build
@@ -41,7 +42,7 @@ build() {
 }
 
 package() {
-    cd ${pkgname#*-}-everywhere-src-${pkgver}
+    cd ${pkgname#*-}
 
     DESTDIR=${pkgdir} cmake --install flarebird-build
 }
